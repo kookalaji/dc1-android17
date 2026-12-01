@@ -1,0 +1,13 @@
+# Build environment for the DC-1 system image and kernel: LineageOS's build prerequisites on Ubuntu 24.04 (pinned).
+# Built and run by build/dc1.sh (Podman or Docker, rootless works).
+FROM docker.io/library/ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac
+ENV DEBIAN_FRONTEND=noninteractive LC_ALL=C.UTF-8
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      bc bison build-essential ca-certificates ccache curl flex g++-multilib gcc-multilib git git-lfs gnupg gperf \
+      imagemagick lib32readline-dev lib32z1-dev libelf-dev liblz4-tool lz4 libsdl1.2-dev libssl-dev libxml2 \
+      libxml2-utils lzop openjdk-17-jdk-headless openssl patch pngcrush python3 python-is-python3 repo rsync \
+      schedtool squashfs-tools unzip xsltproc xz-utils zip zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+# `repo sync` held to a few parallel fetches: AOSP's git server answers HTTP 429 to many at once.
+COPY repo-throttle.sh /usr/local/bin/repo
+WORKDIR /work

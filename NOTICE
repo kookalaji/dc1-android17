@@ -1,0 +1,32 @@
+kookalaji Android 17 for the Daylight DC-1
+Copyright 2026 kookalaji
+
+Licensed under the Apache License, Version 2.0 (LICENSE). This is an unofficial build. It is not affiliated with or
+endorsed by LineageOS or Daylight; "LineageOS" and "Daylight" are used only to say what this builds on and runs on.
+
+This project builds on:
+
+- LineageOS (https://lineageos.org, https://github.com/LineageOS) and the Android Open Source Project
+  (https://source.android.com): Apache License 2.0 and other open licences, per file. The system images carry the
+  NOTICE files of everything they contain (Settings → About tablet → Legal information).
+  patches/platform_hardware_interfaces/0001 restores AOSP's own Android 16 framework compatibility matrix 6.
+
+- The DC-1 LineageOS GSI layer, vendor/dc1 in the build:
+  https://github.com/s10/dc1-lineage-gsi, a fork of https://github.com/sethforprivacy/dc1-lineage-gsi
+  Apache License 2.0, Copyright 2026 Seth For Privacy and contributors.
+  The build fetches it at a pinned commit; build/delta.sh adds our changes on top. Our
+  patches/platform_frameworks_base/0001 is the Android 17 version of that project's
+  frameworks_base__0002 (amber rate as backlight alpha).
+
+Bundled apps (unmodified, presigned by their developers, pinned by sha256):
+
+- F-Droid client 2.0.2, GPL-3.0-or-later. Source: https://gitlab.com/fdroid/fdroidclient
+  (https://f-droid.org/repo/org.fdroid.fdroid_2000052_src.tar.gz)
+- CIFS Documents Provider 2.4.0, MIT. Source: https://github.com/wa2c/cifs-documents-provider
+- KernelSU manager 3.3.1, GPL-3.0. Source: https://github.com/tiann/KernelSU (tag v3.3.1; the source tarball is
+  attached to every release that ships it)
+
+Not used: TrebleDroid (device_phh_treble, treble_app, vendor_interfaces) and other GSI patch sets that publish no
+licence. Anything the DC-1 needs beyond LineageOS's own GSI is written here or comes from the Apache-licensed DC-1 layer.
+
+The kernel (GPL-2.0) is in https://github.com/kookalaji/dc1-kernel with its exact source reference.

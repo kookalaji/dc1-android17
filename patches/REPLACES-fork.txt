@@ -1,0 +1,4 @@
+# Patches from the DC-1 fork (s10/dc1-lineage-gsi, vendor/dc1/patches) that patches/ here replaces for Android 17;
+# build/build.sh skips them. device_phh_treble__* is never applied (no TrebleDroid in this build).
+device_phh_treble__0001-dc1-include-vendor-dc1.patch
+frameworks_base__0002-dc1-amber-rate-as-backlight-alpha.patch

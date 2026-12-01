@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Flash guide
+    url: https://github.com/kookalaji/dc1-android17/blob/main/docs/FLASH.md
+    about: Read the guide first; most install problems are covered there.

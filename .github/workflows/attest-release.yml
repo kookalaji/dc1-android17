@@ -1,0 +1,55 @@
+# Run by hand after the release files are uploaded to a (draft) GitHub release: downloads every file of that
+# release, checks each against the release's SHA256SUMS (and that SHA256SUMS lists exactly the uploaded files), then
+# creates a GitHub artifact attestation (Sigstore-signed build provenance) for every file.
+# Verify a download: gh attestation verify <file> --repo kookalaji/dc1-android17
+name: Attest release files
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (the release may still be a draft)
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  attest:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write      # read draft releases (drafts are visible only with write access); nothing is written
+      id-token: write      # Sigstore signing identity for the attestations
+      attestations: write  # store the attestations
+    steps:
+      - name: Download the release files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/release" && cd "$RUNNER_TEMP/release"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir .
+          ls -l
+
+      - name: Check every file against SHA256SUMS
+        working-directory: ${{ runner.temp }}/release
+        run: |
+          set -euo pipefail
+          test -s SHA256SUMS || { echo "::error::SHA256SUMS missing"; exit 1; }
+          # Only "<64 hex>  <plain file name>" lines; no paths, no duplicates.
+          if grep -vqE '^[0-9a-f]{64}  [A-Za-z0-9._+-]+$' SHA256SUMS; then echo "::error::malformed SHA256SUMS line"; exit 1; fi
+          listed=$(awk '{print $2}' SHA256SUMS | sort)
+          [ "$(printf '%s\n' "$listed" | uniq -d)" = "" ] || { echo "::error::duplicate names in SHA256SUMS"; exit 1; }
+          present=$(ls -1 | grep -vx SHA256SUMS | sort)
+          if [ "$listed" != "$present" ]; then
+            echo "::error::uploaded files and SHA256SUMS differ"
+            diff <(printf '%s\n' "$listed") <(printf '%s\n' "$present") || true
+            exit 1
+          fi
+          sha256sum --strict -c SHA256SUMS
+
+      - name: Attest every file
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ runner.temp }}/release/*

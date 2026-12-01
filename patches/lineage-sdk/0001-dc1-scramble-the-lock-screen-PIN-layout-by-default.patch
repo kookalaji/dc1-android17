@@ -1,0 +1,47 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: kookalaji <347903956+kookalaji@users.noreply.github.com>
+Date: Sun, 25 Oct 2026 16:08:27 +0000
+Subject: [PATCH] dc1: scramble the lock screen PIN layout by default
+
+LineageOS's existing lockscreen_scramble_pin_layout (LineageSettings.System,
+used by SystemUI's KeyguardPINView) ships without a default, so it is off on
+new installs. Load a default for it like the other LineageSettings, true on
+the DC-1.
+
+Change-Id: Ic3ff401c6888da8d31824bd7ed2215a8db991c9d
+---
+ packages/LineageSettingsProvider/res/values/defaults.xml       | 3 +++
+ .../org/lineageos/lineagesettings/LineageDatabaseHelper.java   | 3 +++
+ 2 files changed, 6 insertions(+)
+
+diff --git a/packages/LineageSettingsProvider/res/values/defaults.xml b/packages/LineageSettingsProvider/res/values/defaults.xml
+index 1d59bac..23aa12b 100644
+--- a/packages/LineageSettingsProvider/res/values/defaults.xml
++++ b/packages/LineageSettingsProvider/res/values/defaults.xml
+@@ -50,6 +50,9 @@
+     <!-- Default for LineageSettings.System.SYSTEM_PROFILES_ENABLED -->
+     <bool name="def_profiles_enabled">true</bool>
+ 
++    <!-- Scramble the lock screen PIN pad layout on every show (DC-1: on by default) -->
++    <bool name="def_lockscreen_scramble_pin_layout">true</bool>
++
+     <!-- Default value for notification LED customization -->
+     <bool name="def_notification_pulse_custom_enable">false</bool>
+     <string name="def_notification_pulse_custom_value"></string>
+diff --git a/packages/LineageSettingsProvider/src/org/lineageos/lineagesettings/LineageDatabaseHelper.java b/packages/LineageSettingsProvider/src/org/lineageos/lineagesettings/LineageDatabaseHelper.java
+index 2057bee..15b1857 100644
+--- a/packages/LineageSettingsProvider/src/org/lineageos/lineagesettings/LineageDatabaseHelper.java
++++ b/packages/LineageSettingsProvider/src/org/lineageos/lineagesettings/LineageDatabaseHelper.java
+@@ -476,6 +476,9 @@ public class LineageDatabaseHelper extends SQLiteOpenHelper{
+             loadBooleanSetting(stmt, LineageSettings.System.SYSTEM_PROFILES_ENABLED,
+                     R.bool.def_profiles_enabled);
+ 
++            loadBooleanSetting(stmt, LineageSettings.System.LOCKSCREEN_PIN_SCRAMBLE_LAYOUT,
++                    R.bool.def_lockscreen_scramble_pin_layout);
++
+             loadBooleanSetting(stmt, LineageSettings.System.NOTIFICATION_LIGHT_PULSE_CUSTOM_ENABLE,
+                     R.bool.def_notification_pulse_custom_enable);
+ 
+-- 
+2.47.3
+

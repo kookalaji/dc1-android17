@@ -1,0 +1,44 @@
+name: Install report
+description: Tell us how an install or update went, good or bad. It helps the next person.
+labels: [install-report]
+body:
+  - type: input
+    id: release
+    attributes:
+      label: Release
+      placeholder: dc1-a17-lite-20261127
+    validations:
+      required: true
+  - type: dropdown
+    id: variant
+    attributes:
+      label: Variant
+      options: [Lite, Full]
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: Install type
+      options: [Fresh install from stock, Update over an earlier release (no wipe), Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: kernel
+    attributes:
+      label: Kernel
+      options: [boot-ksu.img, boot-plain.img, Stock]
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Computer used for flashing
+      placeholder: Debian 13, platform-tools 36
+  - type: textarea
+    id: result
+    attributes:
+      label: How it went
+      description: Anything that didn't match the flash guide, and what works or doesn't (display, touch, pen, amber, Wi-Fi, Bluetooth, audio, sleep).
+    validations:
+      required: true

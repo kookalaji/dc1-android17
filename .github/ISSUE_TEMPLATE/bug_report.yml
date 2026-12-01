@@ -1,0 +1,52 @@
+name: Bug report
+description: Something doesn't work on the DC-1 with this ROM.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Support is best effort. Please don't include personal information (serial numbers, account names, Wi-Fi
+        names, IP addresses) in logs or screenshots.
+  - type: input
+    id: release
+    attributes:
+      label: Release
+      description: The release tag or system image file name (Settings → About tablet → Android version shows the build)
+      placeholder: dc1-a17-lite-20261127
+    validations:
+      required: true
+  - type: dropdown
+    id: variant
+    attributes:
+      label: Variant
+      options: [Lite, Full]
+    validations:
+      required: true
+  - type: dropdown
+    id: kernel
+    attributes:
+      label: Kernel
+      options: [boot-ksu.img (ours, with KernelSU), boot-plain.img (ours, no root), Stock Daylight kernel]
+    validations:
+      required: true
+  - type: input
+    id: stock
+    attributes:
+      label: Stock firmware the tablet came from
+      placeholder: 0.9.9.58.prod.2-1407
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: "`adb logcat -d` around the problem, if you can get it (remove anything personal)."
+      render: text

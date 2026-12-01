@@ -1,0 +1,18 @@
+# Changelog
+
+## v1 (beta) — first public release
+
+System images built 2026-11-27, kernel built 2026-12-01.
+
+- Android 17, LineageOS 24.0, security patch level **2026-11-01**. Two variants: Lite (`lineage_dc1_gsi_lite`) and Full
+  (`lineage_dc1_gsi`). `user` builds signed with our release keys.
+- Kernel **5.10.275-android12-9** (Google's `android12-5.10-lts` at its 5.10.275 merge) plus 44 patches: 39 security
+  fixes picked from upstream 5.10.276, our NoisyTCP (CVE-2026-99288) arm64 memory-ordering backport, two BPF backports
+  (CVE-2026-90392, CVE-2026-53076), our af_unix fix (CVE-2026-64109) and our usbnet guard against a host-controller
+  overflow panic. Stock vendor modules load unchanged (KMI check: 302 modules, 0 mismatches). Shipped with KernelSU
+  3.3.1 (`boot-ksu.img`) and without (`boot-plain.img`).
+- Bundled: F-Droid 2.0.2, CIFS Documents Provider 2.4.0, KernelSU manager 3.3.1.
+- Lock screen PIN layout shuffled by default.
+- Time from the NTP Pool with Cloudflare as fallback; connectivity check on Cloudflare.
+- Updates are manual (flash the next system image without wiping); the OTA index is empty for now.
+- Full has not been booted on hardware yet <!-- MARKER:FULL-HW -->.
