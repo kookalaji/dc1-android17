@@ -18,7 +18,7 @@ Releases are on the [releases page](../../releases). The matching kernel source 
 | Product | `lineage_dc1_gsi_lite` | `lineage_dc1_gsi` |
 | Apps | The basics, F-Droid, CIFS Documents Provider (network shares in the file picker), KernelSU manager | LineageOS's usual app set (browser, calendar, contacts, clock, gallery, music, recorder…) plus the same three |
 | Removed | Phone/SMS/SIM apps, LineageOS's bundled user apps, demo apps, NFC/wallet, webcam mode | Nothing |
-| Hardware-tested | **Yes** (see below) | <!-- MARKER:FULL-HW --> **Pending**: not yet booted on a tablet |
+| Hardware-tested | **Yes** (see below) | **Partly**: booted as a temporary system (DSU), not yet flashed |
 
 Pick **Lite** unless you want LineageOS's own apps. Lite is the one we use every day. Everything Lite lacks can be
 installed from F-Droid.
@@ -44,8 +44,9 @@ additions. All 302 of Daylight's stock vendor kernel modules match our kernel's 
 
 Not verified yet:
 
-- <!-- MARKER:FULL-HW --> **Full: pending a first boot on hardware.** It's built and signed the same way as Lite, from
-  the same tree; only the app set differs.
+- **Full: flashed to a slot.** The v1 image booted as a temporary system (DSU) with the v1 kernel: display, touch, pen,
+  amber light, sound, sleep/wake and Wi-Fi passed a short hands-on check, with SELinux enforcing and no app crashes in
+  the log. It's built and signed the same way as Lite, from the same tree; only the app set differs.
 - Over-the-air updates (the index is empty, see below).
 - Battery life over days of use.
 

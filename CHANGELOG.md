@@ -15,4 +15,4 @@ System images built 2026-11-27, kernel built 2026-12-01.
 - Lock screen PIN layout shuffled by default.
 - Time from the NTP Pool with Cloudflare as fallback; connectivity check on Cloudflare.
 - Updates are manual (flash the next system image without wiping); the OTA index is empty for now.
-- Full has not been booted on hardware yet <!-- MARKER:FULL-HW -->.
+- Full has been booted on a DC-1 as a temporary system (DSU) with the v1 kernel. It has not been flashed to a slot yet.
