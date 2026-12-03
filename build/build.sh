@@ -24,6 +24,9 @@ SRC=/src T=/work/tree FORK=/work/fork
 FORK_URL=${DC1_FORK_URL:-https://github.com/s10/dc1-lineage-gsi.git}
 FORK_REV=${DC1_FORK_REV:-e4fa931188e5d2308de18dd0a5004644b7d6b1c0}
 export HOME=/work/home CCACHE_DIR=/work/home/ccache USE_CCACHE=1 CCACHE_EXEC=/usr/bin/ccache CCACHE_COMPRESS=1 LC_ALL=C
+# gsi-trim.xml leaves out projects that modules this target does not build still name (cuttlefish, the car emulator):
+# tolerate those; a module that is built and lacks one still fails.
+export ALLOW_MISSING_DEPENDENCIES=true
 export GIT_AUTHOR_NAME="dc1 build" GIT_AUTHOR_EMAIL=nobody@localhost.invalid
 export GIT_COMMITTER_NAME="dc1 build" GIT_COMMITTER_EMAIL=nobody@localhost.invalid
 mkdir -p "$HOME" /work/out
@@ -102,6 +105,14 @@ if [ "$VARIANT" = user ]; then
     || { echo "build.sh: $G changed upstream; review the debug-policy removal" >&2; exit 1; }
   sed -i '/^PRODUCT_INSTALL_DEBUG_POLICY_TO_SYSTEM_EXT := true$/d; /^PRODUCT_PACKAGES += system_ext_userdebug_plat_sepolicy\.cil$/d' "$G"
   git -C device/generic/common commit -qam "dc1: release build, no debug sepolicy in system_ext"
+fi
+
+# DC1_SOONG_GB: a memory limit for soong_build's Go heap, so it collects harder below a container cap (set it about 6 GB below).
+if [ -n "${DC1_SOONG_GB:-}" ]; then
+  SB=build/soong/cmd/soong_build/main.go
+  sed -i '0,/^import (/s//import (\n\t"runtime\/debug"/' "$SB"
+  sed -i "0,/^\tflag.Parse()\$/s//\tflag.Parse()\n\tdebug.SetMemoryLimit(${DC1_SOONG_GB} << 30) \/\/ soong memlimit/" "$SB"
+  grep -q "soong memlimit" "$SB" || { echo "build.sh: soong memory limit patch failed" >&2; exit 1; }
 fi
 
 REL=${3:-$(ls build/release/release_configs/ | sed -n 's/^\([a-z][a-z][0-9][a-z]\)\.textproto$/\1/p' | sort | tail -1)}

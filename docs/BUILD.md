@@ -24,8 +24,10 @@ DC1_PINS=/src/manifests/lineage-24.0-20261127.txt build/dc1.sh build lite user
 ```
 
 Options (environment): `DC1_WORK` (work directory, default `./work`), `DC1_JOBS`, `DC1_MEMORY` (container memory limit,
-e.g. `50g`), `NINJA_HIGHMEM_NUM_JOBS` (default 2) and `SOONG_NINJA` (default `ninja`). Android's high-memory build
-steps size themselves from the host's RAM, not the container's limit; the defaults kept a 64 GB host under a 50 GB cap.
+e.g. `50g`), `NINJA_HIGHMEM_NUM_JOBS` (default 2), `SOONG_NINJA` (default `ninja`) and `DC1_SOONG_GB` (a memory limit in GB for
+Soong's own analysis step; set it about 6 GB below `DC1_MEMORY`). Android's high-memory build steps size themselves from
+the host's RAM, not the container's limit; the defaults kept a 64 GB host under a 50 GB cap, and a 38 GB cap with
+`DC1_JOBS=6`, `NINJA_HIGHMEM_NUM_JOBS=1` and `DC1_SOONG_GB=32` also worked.
 
 `build full userdebug` / `build lite userdebug` make a debug build (adb open from first boot, test keys): for an
 emulator or a DSU test only, never for a tablet's system partition.

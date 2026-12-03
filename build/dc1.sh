@@ -19,6 +19,7 @@ U=(); [ "$(basename "$ENGINE")" = podman ] && U=(--userns=keep-id --security-opt
 LIM=(); [ -n "${DC1_MEMORY:-}" ] && LIM=(--memory="$DC1_MEMORY")
 ENV=(-e DC1_JOBS="${DC1_JOBS:-$(nproc)}" -e NINJA_HIGHMEM_NUM_JOBS="${NINJA_HIGHMEM_NUM_JOBS:-2}" -e SOONG_NINJA="${SOONG_NINJA:-ninja}")
 [ -n "${DC1_PINS:-}" ] && ENV+=(-e DC1_PINS="$DC1_PINS")
+[ -n "${DC1_SOONG_GB:-}" ] && ENV+=(-e DC1_SOONG_GB="$DC1_SOONG_GB")
 case $STEP in
   sync)
     exec "$ENGINE" run --rm "${U[@]}" -v "$WORK:/work" -v "$HERE:/src:ro" "$IMAGE" bash /src/build/sync.sh ;;

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Build: `ALLOW_MISSING_DEPENDENCIES=true`. The trimmed manifest leaves out projects that modules this target never
+  builds still name (cuttlefish, the car emulator), and without it the build stopped before compiling. Found by building
+  v1 again from this repository: the result matched v1 apart from signatures and build dates.
+- Build: optional `DC1_SOONG_GB`, a memory limit for Soong's analysis step, for hosts with a tighter container cap.
+
 ## v1 (beta) — first public release
 
 System images built 2026-11-27, kernel built 2026-12-01.
