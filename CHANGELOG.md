@@ -6,6 +6,10 @@
   builds still name (cuttlefish, the car emulator), and without it the build stopped before compiling. Found by building
   v1 again from this repository: the result matched v1 apart from signatures and build dates.
 - Build: optional `DC1_SOONG_GB`, a memory limit for Soong's analysis step, for hosts with a tighter container cap.
+- Lite: keeps the Glimpse gallery. Without a gallery the wallpaper picker's "my photos" crashed.
+- `manifests/lineage-24.0-20261221.txt` pins the December 2026 sync (LineageOS 24.0 as of 2026-12-21, 1,119 projects).
+  To build from these pins: `DC1_PINS=/src/manifests/lineage-24.0-20261221.txt build/dc1.sh build lite user`. No image
+  built from these pins is published as a release.
 
 ## v1 (beta) — first public release
 

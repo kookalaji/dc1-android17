@@ -19,7 +19,9 @@ LOCAL_OVERRIDES_PACKAGES += Jelly QuickAccessWallet Tag DeviceAsWebcam UsbDisabl
 LOCAL_OVERRIDES_PACKAGES += EasterEgg PhotoTable BasicDreams LiveWallpapersPicker ThemesStub \
   PrintRecommendationService BuiltInPrintService BookmarkProvider PartnerBookmarksProvider DeviceDiagnostics
 # Bundled user apps (the minimal build stays minimal). ThemePicker stays: it is the
-# only wallpaper picker, so without it the wallpaper can't be changed.
-LOCAL_OVERRIDES_PACKAGES += Backgrounds Glimpse Camelot Recorder Etar Twelve AudioFX Contacts \
+# only wallpaper picker, so without it the wallpaper can't be changed. Glimpse stays: the picker's "my photos" sends
+# ACTION_PICK image/*, which only a gallery answers (the photo picker takes PICK_IMAGES and GET_CONTENT); without one
+# the wallpaper picker crashes (ActivityNotFoundException).
+LOCAL_OVERRIDES_PACKAGES += Backgrounds Camelot Recorder Etar Twelve AudioFX Contacts \
   DeskClock ExactCalculator
 include $(BUILD_PREBUILT)
